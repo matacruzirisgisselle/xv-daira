@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mis XV Daira Yamilet</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Poppins:wght@300;500&display=swap');
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #5f2c82, #49a09d);
+      color: white;
+      overflow-x: hidden;
+    }
+
+    .pantalla {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      transition: 1s;
+    }
+
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 3em;
+      margin: 0;
+      letter-spacing: 3px;
+    }
+
+    h2 {
+      font-weight: 300;
+      margin-bottom: 40px;
+    }
+
+    button {
+      padding: 15px 35px;
+      font-size: 18px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      background: #ffccff;
+      color: #5f2c82;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: white;
+      transform: scale(1.05);
+    }
+
+    #info {
+      display: none;
+      background: #ffffff;
+      color: #5f2c82;
+    }
+
+    .card {
+      background: #f8f0ff;
+      padding: 30px;
+      border-radius: 20px;
+      max-width: 600px;
+      box-shadow: 0px 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .card h3 {
+      margin-top: 0;
+      font-family: 'Cinzel', serif;
+      font-size: 28px;
+    }
+
+    .detalle {
+      margin: 15px 0;
+      font-size: 18px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- PANTALLA 1 -->
+  <section class="pantalla" id="inicio">
+    <h1>Mis XV</h1>
+    <h1>DAIRA YAMILET</h1>
+    <h2>Estás invitado a vivir un día mágico ✨</h2>
+    <button onclick="mostrarInvitacion()">Bienvenidos al País de las Maravillas</button>
+  </section>
+
+  <!-- PANTALLA 2 -->
+  <section class="pantalla" id="info">
+    <div class="card">
+      <h3>Te invito a celebrar mis XV años</h3>
+
+      <div class="detalle"><strong>Fecha:</strong> 15 de Agosto 2026</div>
+      <div class="detalle"><strong>Misa:</strong> 5:00 PM</div>
+      <div class="detalle"><strong>Recepción:</strong> 7:00 PM</div>
+      <div class="detalle"><strong>Lugar:</strong> Salón Jardín Encantado</div>
+      <div class="detalle"><strong>Código de Vestimenta:</strong> Formal</div>
+
+      <br>
+      <button onclick="volverInicio()">Regresar</button>
+    </div>
+  </section>
+
+  <script>
+    function mostrarInvitacion() {
+      document.getElementById("inicio").style.display = "none";
+      document.getElementById("info").style.display = "flex";
+    }
+
+    function volverInicio() {
+      document.getElementById("info").style.display = "none";
+      document.getElementById("inicio").style.display = "flex";
+    }
+  </script>
+
+</body>
+</html>
