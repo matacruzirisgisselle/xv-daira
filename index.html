@@ -1,125 +1,176 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <title>Mis XV Daira Yamilet</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<title>Mis XV Daira Yamilet</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Poppins:wght@300;500&display=swap');
+<!-- Iconos -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-    body {
-      margin: 0;
-      font-family: 'Poppins', sans-serif;
-      background: linear-gradient(135deg, #5f2c82, #49a09d);
-      color: white;
-      overflow-x: hidden;
-    }
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Poppins:wght@300;500&display=swap');
 
-    .pantalla {
-      height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 20px;
-      transition: 1s;
-    }
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #4b0082, #8a2be2, #ff69b4);
+  background-size: 400% 400%;
+  animation: fondo 15s ease infinite;
+  color: white;
+  overflow-x: hidden;
+}
 
-    h1 {
-      font-family: 'Cinzel', serif;
-      font-size: 3em;
-      margin: 0;
-      letter-spacing: 3px;
-    }
+@keyframes fondo {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
 
-    h2 {
-      font-weight: 300;
-      margin-bottom: 40px;
-    }
+.pantalla {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  transition: 1s;
+}
 
-    button {
-      padding: 15px 35px;
-      font-size: 18px;
-      border: none;
-      border-radius: 30px;
-      cursor: pointer;
-      background: #ffccff;
-      color: #5f2c82;
-      font-weight: bold;
-      transition: 0.3s;
-    }
+h1 {
+  font-family: 'Cinzel', serif;
+  font-size: 3em;
+  margin: 0;
+  letter-spacing: 4px;
+  text-shadow: 0 0 20px rgba(255,255,255,0.6);
+}
 
-    button:hover {
-      background: white;
-      transform: scale(1.05);
-    }
+h2 {
+  font-weight: 300;
+  margin-bottom: 40px;
+}
 
-    #info {
-      display: none;
-      background: #ffffff;
-      color: #5f2c82;
-    }
+button {
+  padding: 15px 35px;
+  font-size: 18px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  background: #fff;
+  color: #6a0dad;
+  font-weight: bold;
+  transition: 0.3s;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
 
-    .card {
-      background: #f8f0ff;
-      padding: 30px;
-      border-radius: 20px;
-      max-width: 600px;
-      box-shadow: 0px 10px 30px rgba(0,0,0,0.2);
-    }
+button:hover {
+  transform: scale(1.1);
+  background: #ffccff;
+}
 
-    .card h3 {
-      margin-top: 0;
-      font-family: 'Cinzel', serif;
-      font-size: 28px;
-    }
+/* Cartas flotando */
+.cartas {
+  position: absolute;
+  font-size: 40px;
+  animation: flotar 8s linear infinite;
+  opacity: 0.6;
+}
 
-    .detalle {
-      margin: 15px 0;
-      font-size: 18px;
-    }
+@keyframes flotar {
+  0% { transform: translateY(100vh) rotate(0deg); }
+  100% { transform: translateY(-100vh) rotate(360deg); }
+}
 
-  </style>
+/* Segunda pantalla */
+#info {
+  display: none;
+  background: #fff;
+  color: #4b0082;
+}
+
+.card {
+  background: #f3e5ff;
+  padding: 40px;
+  border-radius: 25px;
+  max-width: 600px;
+  box-shadow: 0px 15px 40px rgba(0,0,0,0.3);
+  animation: aparecer 1.2s ease;
+}
+
+@keyframes aparecer {
+  from {opacity: 0; transform: translateY(50px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+.card h3 {
+  font-family: 'Cinzel', serif;
+  font-size: 28px;
+}
+
+.detalle {
+  margin: 15px 0;
+  font-size: 18px;
+}
+
+.icono {
+  margin-right: 8px;
+  color: #8a2be2;
+  font-size: 20px;
+}
+
+.decoracion {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+</style>
 </head>
 <body>
 
-  <!-- PANTALLA 1 -->
-  <section class="pantalla" id="inicio">
-    <h1>Mis XV</h1>
-    <h1>DAIRA YAMILET</h1>
-    <h2>Estás invitado a vivir un día mágico ✨</h2>
-    <button onclick="mostrarInvitacion()">Bienvenidos al País de las Maravillas</button>
-  </section>
+<!-- Cartas flotando -->
+<div class="cartas" style="left:10%;">♠️</div>
+<div class="cartas" style="left:30%; animation-delay:2s;">♥️</div>
+<div class="cartas" style="left:50%; animation-delay:4s;">♣️</div>
+<div class="cartas" style="left:70%; animation-delay:6s;">♦️</div>
 
-  <!-- PANTALLA 2 -->
-  <section class="pantalla" id="info">
-    <div class="card">
-      <h3>Te invito a celebrar mis XV años</h3>
+<!-- PANTALLA 1 -->
+<section class="pantalla" id="inicio">
+  <div class="decoracion">🎩 🐇 ⏳</div>
+  <h1>Mis XV</h1>
+  <h1>DAIRA YAMILET</h1>
+  <h2>Estás invitado a vivir un día mágico en el País de las Maravillas ✨</h2>
+  <button onclick="mostrarInvitacion()">Entrar al mundo mágico</button>
+</section>
 
-      <div class="detalle"><strong>Fecha:</strong> 15 de Agosto 2026</div>
-      <div class="detalle"><strong>Misa:</strong> 5:00 PM</div>
-      <div class="detalle"><strong>Recepción:</strong> 7:00 PM</div>
-      <div class="detalle"><strong>Lugar:</strong> Salón Jardín Encantado</div>
-      <div class="detalle"><strong>Código de Vestimenta:</strong> Formal</div>
+<!-- PANTALLA 2 -->
+<section class="pantalla" id="info">
+  <div class="card">
+    <div class="decoracion">🌸 👑 ♠️</div>
+    <h3>Te invito a celebrar mis XV años</h3>
 
-      <br>
-      <button onclick="volverInicio()">Regresar</button>
-    </div>
-  </section>
+    <div class="detalle"><i class="fas fa-calendar icono"></i><strong>Fecha:</strong> 15 de Agosto 2026</div>
+    <div class="detalle"><i class="fas fa-church icono"></i><strong>Misa:</strong> 5:00 PM</div>
+    <div class="detalle"><i class="fas fa-glass-cheers icono"></i><strong>Recepción:</strong> 7:00 PM</div>
+    <div class="detalle"><i class="fas fa-map-marker-alt icono"></i><strong>Lugar:</strong> Salón Jardín Encantado</div>
+    <div class="detalle"><i class="fas fa-user-tie icono"></i><strong>Código de Vestimenta:</strong> Formal</div>
 
-  <script>
-    function mostrarInvitacion() {
-      document.getElementById("inicio").style.display = "none";
-      document.getElementById("info").style.display = "flex";
-    }
+    <br>
+    <button onclick="volverInicio()">Regresar</button>
+  </div>
+</section>
 
-    function volverInicio() {
-      document.getElementById("info").style.display = "none";
-      document.getElementById("inicio").style.display = "flex";
-    }
-  </script>
+<script>
+function mostrarInvitacion() {
+  document.getElementById("inicio").style.display = "none";
+  document.getElementById("info").style.display = "flex";
+}
+
+function volverInicio() {
+  document.getElementById("info").style.display = "none";
+  document.getElementById("inicio").style.display = "flex";
+}
+</script>
 
 </body>
 </html>
