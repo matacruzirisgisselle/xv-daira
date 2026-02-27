@@ -5,7 +5,6 @@
 <title>Mis XV Daira Yamilet</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<!-- Iconos -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
 <style>
@@ -14,7 +13,7 @@
 body {
   margin: 0;
   font-family: 'Poppins', sans-serif;
-  background: linear-gradient(-45deg, #3b0066, #6a0dad, #ff4da6, #8a2be2);
+  background: linear-gradient(-45deg, #2a004f, #6a0dad, #b14aed, #ff4da6);
   background-size: 400% 400%;
   animation: fondoMagico 18s ease infinite;
   color: white;
@@ -30,19 +29,17 @@ body {
 .pantalla {
   height: 100vh;
   display: flex;
-  flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
   padding: 20px;
-  transition: 1s;
+  flex-direction: column;
 }
 
 h1 {
   font-family: 'Cinzel', serif;
   font-size: 3em;
   margin: 0;
-  letter-spacing: 4px;
   text-shadow: 0 0 25px rgba(255,255,255,0.8);
 }
 
@@ -55,7 +52,6 @@ h1 {
 h2 {
   font-weight: 300;
   margin-bottom: 40px;
-  font-size: 1.2em;
 }
 
 button {
@@ -89,19 +85,18 @@ button:hover {
   100% { transform: translateY(-100vh) rotate(360deg); }
 }
 
-/* Segunda pantalla */
+/* SEGUNDA PANTALLA */
 #info {
   display: none;
-  background: linear-gradient(135deg, #ffffff, #f3e5ff);
-  color: #4b0082;
 }
 
 .card {
-  background: white;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(15px);
   padding: 40px;
   border-radius: 30px;
   max-width: 600px;
-  box-shadow: 0px 20px 50px rgba(0,0,0,0.4);
+  box-shadow: 0px 20px 50px rgba(0,0,0,0.5);
   animation: aparecer 1.2s ease;
 }
 
@@ -123,20 +118,23 @@ button:hover {
 
 .icono {
   margin-right: 10px;
-  color: #8a2be2;
-  font-size: 20px;
+  color: #ffd6ff;
 }
 
 .decoracion {
   font-size: 32px;
   margin-bottom: 15px;
 }
-
 </style>
 </head>
 <body>
 
-<!-- Elementos flotando estilo Alicia -->
+<!-- 🎵 MÚSICA DE FONDO -->
+<audio id="musica" autoplay loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8b1e6e6f4.mp3?filename=fairy-tale-magic-110624.mp3" type="audio/mp3">
+</audio>
+
+<!-- Elementos flotando -->
 <div class="flotando" style="left:8%;">🎩</div>
 <div class="flotando" style="left:25%; animation-delay:3s;">⏳</div>
 <div class="flotando" style="left:45%; animation-delay:6s;">♠️</div>
@@ -148,7 +146,7 @@ button:hover {
   <div class="decoracion">🎩 🐇 🌹 ⏳</div>
   <h1>Mis XV</h1>
   <div class="nombre">Daira Yamilet</div>
-  <h2>Te invito a cruzar el espejo y vivir una tarde mágica llena de fantasía ✨</h2>
+  <h2>Te invito a cruzar el espejo y vivir una tarde mágica ✨</h2>
   <button onclick="mostrarInvitacion()">Entrar al País de las Maravillas</button>
 </section>
 
@@ -161,7 +159,7 @@ button:hover {
     <div class="detalle"><i class="fas fa-calendar icono"></i><strong>Fecha:</strong> 18 de Abril 2026</div>
     <div class="detalle"><i class="fas fa-clock icono"></i><strong>Hora:</strong> 3:30 PM</div>
     <div class="detalle"><i class="fas fa-map-marker-alt icono"></i><strong>Lugar:</strong> Tamala, Tepehuacán - Rancho "La Vega"</div>
-    <div class="detalle"><i class="fas fa-user-tie icono"></i><strong>Código de Vestimenta:</strong> Formal</div>
+    <div class="detalle"><i class="fas fa-user-tie icono"></i><strong>Vestimenta:</strong> Formal</div>
 
     <br>
     <button onclick="volverInicio()">Regresar</button>
@@ -182,3 +180,4 @@ function volverInicio() {
 
 </body>
 </html>
+
